@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tuition Care — Online Tutor Finding and Management System</title>
+    <meta
+      name="description"
+      content="Tuition Care – Online Tutor Finding and Management System connecting students and verified tutors."
+    />
+    <meta property="og:title" content="Tuition Care — Online Tutor Finding and Management System" />
+    <meta
+      property="og:description"
+      content="A simple platform to find tutors for online and home tuition."
+    />
+    <meta property="og:type" content="website" />
+
+    <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <!-- ====================================================================
+         1. NAVIGATION BAR (Logo, Links, Register Button)
+         ==================================================================== -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <!-- Website Logo & Name -->
+        <a href="index.html" class="brand-logo" aria-label="Tuition Care Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+            </svg>
+          </span>
+          <span class="brand-text">Tuition Care</span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-links">
+            <li><a href="index.html" class="nav-link active">Home</a></li>
+            <li><a href="#search" class="nav-link">Search Tutors</a></li>
+            <li><a href="#subjects" class="nav-link">Subjects</a></li>
+            <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+            <li><a href="login.html" class="nav-link">Login</a></li>
+          </ul>
+        </nav>
+
+        <!-- Primary Action & Mobile Menu Button -->
+        <div class="header-actions">
+          <a href="register.html" class="btn btn-primary header-register-btn">Register</a>
+          <button
+            type="button"
+            id="navToggleBtn"
+            class="nav-toggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobileMenu" class="mobile-menu">
+        <ul class="mobile-menu-list">
+          <li><a href="index.html" class="mobile-menu-link">Home</a></li>
+          <li><a href="#search" class="mobile-menu-link">Search Tutors</a></li>
+          <li><a href="#subjects" class="mobile-menu-link">Subjects</a></li>
+          <li><a href="#how-it-works" class="mobile-menu-link">How It Works</a></li>
+          <li><a href="login.html" class="mobile-menu-link">Login</a></li>
+          <li><a href="register.html" class="mobile-menu-link">Register</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main>
+      <!-- ==================================================================
+           2. HERO SECTION
+           ================================================================== -->
+      <section class="hero-section">
+        <div class="container">
+          <div class="hero-box">
+            <h1 class="hero-title">Welcome to Tuition Care</h1>
+            <p class="hero-description">
+              A simple online tutor finding and management system where students
+              can find qualified tutors for online or home study, and tutors can
+              manage their tuition requests in one place.
+            </p>
+            <div class="hero-actions">
+              <a href="#search" class="btn btn-primary">Search Tutors</a>
+              <a href="register.html" class="btn btn-secondary">Register Now</a>
+              <a href="login.html" class="btn btn-secondary">Login</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           3. SEARCH TUTORS SECTION (Ready for Python Flask /search Route)
+           ================================================================== -->
+      <section id="search" class="simple-section">
+        <div class="container">
+          <h2 class="section-heading">Search Tutors</h2>
+          <p class="section-intro">
+            Choose a subject, tuition mode, and location or topic to look for a tutor.
+          </p>
+
+          <div class="search-box">
+            <form id="tutorSearchForm" class="search-form" action="/search" method="GET">
+              <div class="form-field">
+                <label for="searchSubject" class="form-label">Subject</label>
+                <select id="searchSubject" name="subject" class="form-control">
+                  <option value="all">All Subjects</option>
+                  <option value="mathematics">Mathematics</option>
+                  <option value="physics">Physics</option>
+                  <option value="chemistry">Chemistry</option>
+                  <option value="english">English</option>
+                  <option value="computing">Computer Science</option>
+                  <option value="biology">Biology</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="searchMode" class="form-label">Tuition Mode</label>
+                <select id="searchMode" name="mode" class="form-control">
+                  <option value="all">Online or Home</option>
+                  <option value="online">Online Only</option>
+                  <option value="home">Home Visit</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="searchKeyword" class="form-label">Location or Topic</label>
+                <input
+                  type="text"
+                  id="searchKeyword"
+                  name="keyword"
+                  class="form-control"
+                  placeholder="e.g., Uttara, Algebra, Python"
+                />
+              </div>
+
+              <button type="submit" class="btn btn-primary">Search</button>
+            </form>
+
+            <!-- Feedback message shown when user submits search -->
+            <p id="searchMessage" class="search-feedback" hidden></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           4. POPULAR SUBJECTS (Simple Clean Text Links — No Cards or Grid)
+           ================================================================== -->
+      <section id="subjects" class="simple-section bg-white">
+        <div class="container">
+          <h2 class="section-heading">Popular Subjects</h2>
+          <p class="section-intro">
+            Click any subject below to fill it into the search box above:
+          </p>
+
+          <ul class="subject-link-list">
+            <li><button type="button" class="subject-text-btn" data-subject="mathematics">Mathematics</button></li>
+            <li><button type="button" class="subject-text-btn" data-subject="physics">Physics</button></li>
+            <li><button type="button" class="subject-text-btn" data-subject="chemistry">Chemistry</button></li>
+            <li><button type="button" class="subject-text-btn" data-subject="english">English</button></li>
+            <li><button type="button" class="subject-text-btn" data-subject="computing">Computer Science</button></li>
+            <li><button type="button" class="subject-text-btn" data-subject="biology">Biology</button></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           5. HOW IT WORKS (Simple Numbered List — No Cards or Grid)
+           ================================================================== -->
+      <section id="how-it-works" class="simple-section">
+        <div class="container">
+          <h2 class="section-heading">How Tuition Care Works</h2>
+          <p class="section-intro">
+            Getting started takes three simple steps:
+          </p>
+
+          <ol class="simple-ordered-list">
+            <li>
+              <strong>Create an account:</strong>
+              <span>Register as a student looking for a tutor or as a tutor offering classes.</span>
+            </li>
+            <li>
+              <strong>Search by subject and mode:</strong>
+              <span>Use the search form to choose your subject, location, and online or home preference.</span>
+            </li>
+            <li>
+              <strong>Connect and manage sessions:</strong>
+              <span>Sign in to send tuition requests, agree on a schedule, and track classes.</span>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           6. WHY CHOOSE TUITION CARE 
+           ================================================================== -->
+      <section id="why-choose" class="simple-section bg-white">
+        <div class="container">
+          <h2 class="section-heading">Why Choose Tuition Care</h2>
+
+          <ul class="simple-bullet-list">
+            <li>
+              <strong>Easy to use:</strong>
+              <span>Clear navigation and straightforward pages for students, parents, and tutors.</span>
+            </li>
+            <li>
+              <strong>Online and home options:</strong>
+              <span>Supports both live online classes and in-person home tuition.</span>
+            </li>
+            <li>
+              <strong>Separate student and tutor accounts:</strong>
+              <span>Dedicated login and registration forms keep every user's details organized.</span>
+            </li>
+            <li>
+              <strong>Built for growth:</strong>
+              <span>Ready to connect directly with a Python Flask and MySQL backend.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- ====================================================================
+         7. SIMPLE FOOTER WITH CONTACT INFORMATION
+         ==================================================================== -->
+    <footer id="contact" class="site-footer">
+      <div class="container footer-row">
+        <span class="footer-brand">Tuition Care</span>
+        <span>Contact: support@tuitioncare.edu · +880 1700-000000 · Uttara, Dhaka</span>
+        <span>&copy; 2026 Tuition Care</span>
+      </div>
+    </footer>
+
+    <!-- External JavaScript -->
+    <script type="module" src="/script.js"></script>
+  </body>
+</html>
