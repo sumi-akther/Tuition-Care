@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Dashboard | Tuition Care</title>
+    <link rel="stylesheet" href="student.css" />
+    <script src="student.js" defer></script>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <header class="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="brand">Tuition Care</a>
+
+        <nav class="nav-links" aria-label="Student Navigation">
+          <a href="index.html">Home</a>
+          <a href="#overview" class="active">Overview</a>
+          <a href="#tutors">Tutors</a>
+          <a href="#requests">Requests</a>
+          <a href="#profile">Profile</a>
+        </nav>
+
+        <button type="button" id="logoutBtn" class="btn btn-logout">Logout</button>
+      </div>
+    </header>
+
+    <!-- Main Dashboard -->
+    <main id="dashboardContent" class="container">
+      <!-- 1. Welcome Section -->
+      <section id="overview" class="card welcome-section">
+        <div class="welcome-header">
+          <div>
+            <p class="section-kicker">Student Dashboard</p>
+            <h1 id="welcomeName">Welcome back, Ayesha Rahman</h1>
+            <p class="subtitle">
+              Find qualified tutors by subject, view tutor profiles, and track your tuition requests.
+            </p>
+          </div>
+          <a href="#tutors" class="btn btn-primary">Find a Tutor</a>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <span class="stat-label">Available Tutors</span>
+            <strong id="totalTutors" class="stat-value">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Pending Requests</span>
+            <strong id="pendingRequests" class="stat-value">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Accepted Tutors</span>
+            <strong id="acceptedRequests" class="stat-value">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Available Tutors & Subject Search -->
+      <section id="tutors" class="section-block">
+        <div class="section-top">
+          <div>
+            <h2>Available Tutors</h2>
+            <p class="subtitle">Browse tutors and search by subject name.</p>
+          </div>
+          <span id="tutorCount" class="count-text">0 tutors</span>
+        </div>
+
+        <div class="search-bar">
+          <label for="subjectSearch" class="sr-only">Search tutors by subject</label>
+          <input
+            type="text"
+            id="subjectSearch"
+            placeholder="Search by subject (e.g., Physics, Mathematics, English)..."
+          />
+          <button type="button" id="clearSearchBtn" class="btn btn-secondary">Clear</button>
+        </div>
+
+        <div id="tutorGrid" class="tutor-grid"></div>
+
+        <p id="noTutorsMsg" class="empty-msg" hidden>
+          No tutors found for that subject. Try another keyword or click Clear.
+        </p>
+      </section>
+
+      <!-- 3. Tutor Request History & Status -->
+      <section id="requests" class="section-block">
+        <div class="section-top">
+          <div>
+            <h2>Tutor Request History</h2>
+            <p class="subtitle">View your sent requests and their current status.</p>
+          </div>
+          <span id="requestCount" class="count-text">0 requests</span>
+        </div>
+
+        <div class="card table-wrap">
+          <table class="request-table">
+            <thead>
+              <tr>
+                <th>Request ID</th>
+                <th>Tutor Name</th>
+                <th>Subject</th>
+                <th>Date Sent</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="requestTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. Student Profile Information -->
+      <section id="profile" class="section-block">
+        <div class="section-top">
+          <div>
+            <h2>Student Profile</h2>
+            <p class="subtitle">Your personal and academic details.</p>
+          </div>
+        </div>
+
+        <div class="card profile-card">
+          <div class="profile-grid" id="profileDetails"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Logged Out Message (Shown on Logout) -->
+    <section id="loggedOutSection" class="container logged-out-box" hidden>
+      <div class="card">
+        <h1>You have logged out</h1>
+        <p class="subtitle">Thank you for using Tuition Care Student Dashboard.</p>
+        <div class="logged-out-actions">
+          <a href="login.html" class="btn btn-primary">Go to Login</a>
+          <a href="index.html" class="btn btn-secondary">Back to Home</a>
+          <button type="button" id="reopenDemoBtn" class="btn btn-secondary">Reopen Dashboard</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tutor Details Modal -->
+    <div id="tutorModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTutorName" hidden>
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3 id="modalTutorName">Tutor Details</h3>
+          <button type="button" id="closeModalBtn" class="close-btn" aria-label="Close">&times;</button>
+        </div>
+        <div id="modalBody" class="modal-body"></div>
+        <div class="modal-footer">
+          <button type="button" id="modalCloseFooter" class="btn btn-secondary">Close</button>
+          <button type="button" id="modalRequestBtn" class="btn btn-primary">Send Request</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Simple Toast Notification -->
+    <div id="toastMsg" class="toast" hidden></div>
+  </body>
+</html>
