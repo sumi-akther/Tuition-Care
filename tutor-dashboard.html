@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tuition Care - Tutor Dashboard</title>
+    <meta name="description" content="Tutor Module dashboard for Tuition Care – Online Tutor Finding and Management System." />
+    <meta property="og:title" content="Tuition Care - Tutor Dashboard" />
+    <meta property="og:description" content="Tutor Module dashboard for Tuition Care – Online Tutor Finding and Management System." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="tutor.css" />
+  </head>
+  <body>
+    <!-- Simple Navigation Menu -->
+    <header class="navbar">
+      <div class="nav-container">
+        <a href="tutor-dashboard.html" class="brand">Tuition Care</a>
+
+        <button type="button" id="menuBtn" class="menu-btn" aria-label="Toggle menu">Menu</button>
+
+        <nav class="nav-links" id="navLinks">
+          <a href="#dashboard" class="active">Dashboard</a>
+          <a href="#profile">Profile</a>
+          <a href="#subjects">Subjects</a>
+          <a href="#requests">Requests</a>
+          <button type="button" id="logoutBtn" class="btn btn-outline">Log Out</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Feedback Banner -->
+      <p id="messageBox" class="message-box hidden" role="status"></p>
+
+      <!-- 1. Welcome Section -->
+      <section id="dashboard" class="card welcome-box">
+        <div>
+          <p class="small-text">Tutor Module · Uttara, Dhaka</p>
+          <h1>Welcome back, Farhana Yasmin</h1>
+          <p class="subtitle">Manage your teaching profile, subjects, and student tuition requests.</p>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-item">
+            <span class="small-text">Pending Requests</span>
+            <strong id="pendingCount">3</strong>
+          </div>
+          <div class="stat-item">
+            <span class="small-text">Accepted Students</span>
+            <strong id="acceptedCount">1</strong>
+          </div>
+          <div class="stat-item">
+            <span class="small-text">Available Subjects</span>
+            <strong>4</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Profile & 3. Available Subjects -->
+      <div class="two-columns">
+        <section id="profile" class="card">
+          <h2>Tutor Profile</h2>
+          <div class="profile-list">
+            <p><strong>Name:</strong> Farhana Yasmin</p>
+            <p><strong>Qualification:</strong> M.Sc. in Applied Mathematics, University of Dhaka</p>
+            <p><strong>Primary Subject:</strong> Mathematics &amp; Physics</p>
+            <p><strong>Experience:</strong> 5 Years (SSC, HSC &amp; O/A-Level)</p>
+            <p><strong>Location:</strong> Uttara Sector 10, Dhaka</p>
+          </div>
+        </section>
+
+        <section id="subjects" class="card">
+          <h2>Available Subjects</h2>
+          <ul class="subject-list">
+            <li>
+              <strong>Higher Mathematics</strong>
+              <span>HSC &amp; A-Level · BDT 900/hr</span>
+            </li>
+            <li>
+              <strong>General Mathematics</strong>
+              <span>Class 6–10 (SSC) · BDT 700/hr</span>
+            </li>
+            <li>
+              <strong>Physics</strong>
+              <span>Class 9–12 · BDT 850/hr</span>
+            </li>
+            <li>
+              <strong>ICT &amp; Programming</strong>
+              <span>Class 9–12 (HSC) · BDT 750/hr</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- 4. Student Tutor Requests -->
+      <section id="requests" class="card">
+        <div class="section-head">
+          <div>
+            <h2>Student Tutor Requests</h2>
+            <p class="small-text">Review incoming requests and accept or reject them below.</p>
+          </div>
+          <div class="filter-group">
+            <button type="button" class="filter-btn active" data-status="all">All</button>
+            <button type="button" class="filter-btn" data-status="pending">Pending</button>
+            <button type="button" class="filter-btn" data-status="accepted">Accepted</button>
+            <button type="button" class="filter-btn" data-status="rejected">Rejected</button>
+          </div>
+        </div>
+
+        <div id="requestsList" class="requests-list">
+          <!-- Rendered by tutor.js -->
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Tuition Care · Online Tutor Finding and Management System</p>
+    </footer>
+
+    <script src="tutor.js"></script>
+  </body>
+</html>
+  </body>
+</html>
