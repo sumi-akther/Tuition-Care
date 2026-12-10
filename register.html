@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register — Tuition Care</title>
+    <meta
+      name="description"
+      content="Student and Tutor registration page for Tuition Care."
+    />
+
+    <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <!-- Consistent Simple Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-logo" aria-label="Tuition Care Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+            </svg>
+          </span>
+          <span class="brand-text">Tuition Care</span>
+        </a>
+
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-links">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="index.html#search" class="nav-link">Search Tutors</a></li>
+            <li><a href="index.html#subjects" class="nav-link">Subjects</a></li>
+            <li><a href="index.html#how-it-works" class="nav-link">How It Works</a></li>
+            <li><a href="login.html" class="nav-link">Login</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <a href="register.html" class="btn btn-primary header-register-btn">Register</a>
+          <button
+            type="button"
+            id="navToggleBtn"
+            class="nav-toggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobileMenu" class="mobile-menu">
+        <ul class="mobile-menu-list">
+          <li><a href="index.html" class="mobile-menu-link">Home</a></li>
+          <li><a href="index.html#search" class="mobile-menu-link">Search Tutors</a></li>
+          <li><a href="index.html#subjects" class="mobile-menu-link">Subjects</a></li>
+          <li><a href="login.html" class="mobile-menu-link">Login</a></li>
+          <li><a href="register.html" class="mobile-menu-link">Register</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- Registration Card -->
+    <main class="auth-page">
+      <section class="auth-card" aria-labelledby="authHeading">
+        <!-- Switch between Student Registration and Tutor Registration -->
+        <div class="role-switcher" role="tablist" aria-label="Select registration account type">
+          <button
+            type="button"
+            class="role-tab is-active"
+            role="tab"
+            aria-selected="true"
+            data-role="student"
+          >
+            Student Registration
+          </button>
+          <button
+            type="button"
+            class="role-tab"
+            role="tab"
+            aria-selected="false"
+            data-role="tutor"
+          >
+            Tutor Registration
+          </button>
+        </div>
+
+        <h1 id="authHeading" class="auth-heading">Student Registration</h1>
+        <p id="authSubtext" class="auth-subtext">
+          Create your student account to find and connect with tutors.
+        </p>
+
+        <!-- Form ready for Flask /register route -->
+        <form id="registerForm" class="auth-form" action="/register" method="POST" novalidate>
+          <input type="hidden" id="accountRole" name="role" value="student" />
+
+          <div id="formStatusBanner" class="form-status-banner" role="alert" aria-live="polite">
+            <strong id="formStatusIcon" aria-hidden="true"></strong>
+            <span id="formStatusText"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="regFullName" class="form-label">Full Name</label>
+            <input
+              type="text"
+              id="regFullName"
+              name="full_name"
+              class="form-control"
+              placeholder="Enter your full name"
+              autocomplete="name"
+              required
+            />
+            <span id="regFullNameError" class="field-error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-row-two">
+            <div class="form-field">
+              <label for="regEmail" class="form-label">Email Address</label>
+              <input
+                type="email"
+                id="regEmail"
+                name="email"
+                class="form-control"
+                placeholder="name@example.com"
+                autocomplete="email"
+                required
+              />
+              <span id="regEmailError" class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="regPhone" class="form-label">Phone Number</label>
+              <input
+                type="tel"
+                id="regPhone"
+                name="phone"
+                class="form-control"
+                placeholder="+880 1700-000000"
+                autocomplete="tel"
+                required
+              />
+              <span id="regPhoneError" class="field-error" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <!-- Student-only field -->
+          <div id="studentLevelField" class="form-field">
+            <label for="regEducationLevel" class="form-label">Class / Academic Level</label>
+            <select id="regEducationLevel" name="education_level" class="form-control">
+              <option value="secondary">Secondary (Class 6 – 10 / SSC / O-Level)</option>
+              <option value="higher_secondary">Higher Secondary (HSC / A-Level)</option>
+              <option value="university">University / Undergraduate</option>
+              <option value="language_skill">Language &amp; Test Preparation</option>
+            </select>
+          </div>
+
+          <!-- Tutor-only fields -->
+          <div id="tutorOnlyFields" class="tutor-only-fields" hidden>
+            <div class="form-row-two">
+              <div class="form-field">
+                <label for="regSubject" class="form-label">Primary Subject</label>
+                <select id="regSubject" name="subject" class="form-control" disabled>
+                  <option value="">Select a subject</option>
+                  <option value="mathematics">Mathematics</option>
+                  <option value="physics">Physics</option>
+                  <option value="chemistry">Chemistry</option>
+                  <option value="english">English</option>
+                  <option value="computing">Computer Science</option>
+                  <option value="biology">Biology</option>
+                </select>
+                <span id="regSubjectError" class="field-error" aria-live="polite"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="regExperience" class="form-label">Experience (Years)</label>
+                <input
+                  type="number"
+                  id="regExperience"
+                  name="experience_years"
+                  class="form-control"
+                  min="0"
+                  max="40"
+                  placeholder="e.g., 3"
+                  disabled
+                />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="regQualification" class="form-label">Highest Qualification</label>
+              <input
+                type="text"
+                id="regQualification"
+                name="qualification"
+                class="form-control"
+                placeholder="e.g., B.Sc. in Mathematics"
+                disabled
+              />
+              <span id="regQualificationError" class="field-error" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="form-row-two">
+            <div class="form-field">
+              <label for="regPassword" class="form-label">Password</label>
+              <div class="password-wrap">
+                <input
+                  type="password"
+                  id="regPassword"
+                  name="password"
+                  class="form-control"
+                  placeholder="Minimum 6 characters"
+                  autocomplete="new-password"
+                  required
+                />
+                <button
+                  type="button"
+                  class="password-toggle"
+                  data-target="regPassword"
+                  aria-label="Show password"
+                >
+                  Show
+                </button>
+              </div>
+              <span id="regPasswordError" class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="regConfirmPassword" class="form-label">Confirm Password</label>
+              <div class="password-wrap">
+                <input
+                  type="password"
+                  id="regConfirmPassword"
+                  name="confirm_password"
+                  class="form-control"
+                  placeholder="Re-enter password"
+                  autocomplete="new-password"
+                  required
+                />
+                <button
+                  type="button"
+                  class="password-toggle"
+                  data-target="regConfirmPassword"
+                  aria-label="Show confirm password"
+                >
+                  Show
+                </button>
+              </div>
+              <span id="regConfirmPasswordError" class="field-error" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+        </form>
+
+        <p class="auth-switch-note">
+          Already have an account?
+          <a href="login.html" class="text-link">Login here</a>
+        </p>
+      </section>
+    </main>
+
+    <!-- Simple Footer -->
+    <footer class="site-footer">
+      <div class="container footer-row">
+        <span class="footer-brand">Tuition Care</span>
+        <span>Contact: support@tuitioncare.edu · +880 1700-000000</span>
+        <span>&copy; 2026 Tuition Care</span>
+      </div>
+    </footer>
+
+    <script type="module" src="/script.js"></script>
+  </body>
+</html>
