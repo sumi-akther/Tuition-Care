@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tuition Care — Admin Dashboard</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="brand">
+        <span>Tuition Care</span>
+        <button id="closeMenu" class="menu-btn close-btn" type="button" aria-label="Close menu">&times;</button>
+      </div>
+
+      <nav class="nav">
+        <button type="button" class="nav-link active" data-section="dashboard">Dashboard</button>
+        <button type="button" class="nav-link" data-section="students">Students</button>
+        <button type="button" class="nav-link" data-section="tutors">Tutors</button>
+        <button type="button" class="nav-link" data-section="requests">Tutor Requests</button>
+        <button type="button" id="logoutBtn" class="nav-link logout-link">Logout</button>
+      </nav>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="openMenu" class="menu-btn" type="button" aria-label="Open menu">&#9776;</button>
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+        <span class="admin-name">Admin: Sumi Lima</span>
+      </header>
+
+      <main class="content">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="page active">
+          <div class="cards">
+            <div class="card">
+              <p class="card-label">Total Students</p>
+              <p id="totalStudents" class="card-value">0</p>
+            </div>
+            <div class="card">
+              <p class="card-label">Total Tutors</p>
+              <p id="totalTutors" class="card-value">0</p>
+            </div>
+            <div class="card">
+              <p class="card-label">Total Requests</p>
+              <p id="totalRequests" class="card-value">0</p>
+            </div>
+            <div class="card">
+              <p class="card-label">Pending Requests</p>
+              <p id="pendingRequests" class="card-value">0</p>
+            </div>
+          </div>
+
+          <div class="box">
+            <div class="box-head">
+              <h2>Recent Tutor Requests</h2>
+              <div class="filters" id="dashFilters">
+                <button type="button" class="filter-btn active" data-status="All">All</button>
+                <button type="button" class="filter-btn" data-status="Pending">Pending</button>
+                <button type="button" class="filter-btn" data-status="accepted">Accepted</button>
+                <button type="button" class="filter-btn" data-status="Rejected">Rejected</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Student</th>
+                    <th>Tutor</th>
+                    <th>Subject</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="dashRequestsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Students Section -->
+        <section id="students" class="page" hidden>
+          <div class="box">
+            <div class="box-head">
+              <h2>Students</h2>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Class</th>
+                    <th>Institution</th>
+                    <th>Location</th>
+                  </tr>
+                </thead>
+                <tbody id="studentsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tutors Section -->
+        <section id="tutors" class="page" hidden>
+          <div class="box">
+            <div class="box-head">
+              <h2>Tutors</h2>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Subjects</th>
+                    <th>Qualification</th>
+                    <th>Location</th>
+                    <th>Monthly Fee (BDT)</th>
+                  </tr>
+                </thead>
+                <tbody id="tutorsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tutor Requests Section -->
+        <section id="requests" class="page" hidden>
+          <div class="box">
+            <div class="box-head">
+              <h2>Tutor Requests</h2>
+              <div class="filters" id="pageFilters">
+                <button type="button" class="filter-btn active" data-status="All">All</button>
+                <button type="button" class="filter-btn" data-status="Pending">Pending</button>
+                <button type="button" class="filter-btn" data-status="accepted">Accepted</button>
+                <button type="button" class="filter-btn" data-status="Rejected">Rejected</button>
+                <button type="button" class="filter-btn" data-status="Completed">Completed</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Student Name</th>
+                    <th>Tutor Name</th>
+                    <th>Subject</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="requestsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Logout Modal -->
+  <div id="logoutModal" class="modal" hidden>
+    <div class="modal-box">
+      <h3>Confirm Logout</h3>
+      <p>Do you want to end your Tuition Care admin session?</p>
+      <div class="modal-actions">
+        <button type="button" id="cancelLogout" class="btn">Cancel</button>
+        <button type="button" id="confirmLogout" class="btn btn-danger">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="admin.js" defer></script>
+</body>
+</html>
