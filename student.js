@@ -13,102 +13,63 @@ const studentProfile = {
 };
 
 // 2. Sample Available Tutors Data
-const tutors = [
-  {
-    id: 1,
-    name: "Dr. Tariqul Islam",
-    qualification: "Ph.D. in Physics, University of Dhaka",
-    subjects: "Physics, Higher Mathematics",
-    experience: "9 years",
-    mode: "Online & Home Tuition",
-    location: "Uttara, Dhaka",
-    fee: "BDT 7,500 / month",
-    bio: "Specializes in HSC Physics mechanics, electricity, and structured exam preparation."
-  },
-  {
-    id: 2,
-    name: "Nusrat Jahan",
-    qualification: "M.Sc. in Applied Mathematics, BUET",
-    subjects: "Mathematics, Higher Mathematics",
-    experience: "6 years",
-    mode: "Online & Home Tuition",
-    location: "Dhanmondi, Dhaka",
-    fee: "BDT 6,500 / month",
-    bio: "Focuses on calculus, geometry, and weekly mock tests for SSC and HSC students."
-  },
-  {
-    id: 3,
-    name: "Mahmudul Hasan",
-    qualification: "B.Sc. in CSE, BUET",
-    subjects: "Computer Science, Mathematics",
-    experience: "5 years",
-    mode: "Online",
-    location: "Mirpur, Dhaka",
-    fee: "BDT 6,000 / month",
-    bio: "Teaches HSC ICT, C programming, logic gates, and database fundamentals."
-  },
-  {
-    id: 4,
-    name: "Farhana Akter",
-    qualification: "M.Sc. in Chemistry, Jahangirnagar University",
-    subjects: "Chemistry, Biology",
-    experience: "7 years",
-    mode: "Online & Home Tuition",
-    location: "Uttara Sector 11, Dhaka",
-    fee: "BDT 6,500 / month",
-    bio: "Helps students master organic reaction mechanisms and numerical chemistry."
-  },
-  {
-    id: 5,
-    name: "Rafiqul Ahmed",
-    qualification: "M.A. in English Literature, University of Dhaka",
-    subjects: "English",
-    experience: "8 years",
-    mode: "Online & Home Tuition",
-    location: "Banani, Dhaka",
-    fee: "BDT 5,500 / month",
-    bio: "Guides students in academic writing, grammar accuracy, and comprehension skills."
-  },
-  {
-    id: 6,
-    name: "Sadia Chowdhury",
-    qualification: "MBBS, Dhaka Medical College",
-    subjects: "Biology, Chemistry",
-    experience: "4 years",
-    mode: "Online",
-    location: "Shahbagh, Dhaka",
-    fee: "BDT 6,000 / month",
-    bio: "Covers human physiology, genetics, and chapter-wise MCQ practice."
-  }
-];
+let tutors=[];
+let requests=[];
 
-// 3. Sample Student Request History Data
-let requests = [
-  {
-    id: "REQ-1038",
-    tutorId: 2,
-    tutorName: "Nusrat Jahan",
-    subject: "Higher Mathematics",
-    dateSent: "2026-11-18",
-    status: "Accepted"
-  },
-  {
-    id: "REQ-1041",
-    tutorId: 4,
-    tutorName: "Farhana Akter",
-    subject: "Chemistry",
-    dateSent: "2026-12-01",
-    status: "Pending"
-  },
-  {
-    id: "REQ-1032",
-    tutorId: 3,
-    tutorName: "Mahmudul Hasan",
-    subject: "Computer Science",
-    dateSent: "2026-11-04",
-    status: "Rejected"
+async function loadTutors() {
+  try {
+    const response = await fetch("/api/student/tutors");
+
+    if (!response.ok) {
+      throw new Error("Failed to load tutors");
+    }
+
+    const data = await response.json();
+
+    tutors = data.map(function (tutor) {
+      return {
+        id: tutor.id,
+        name: tutor.name,
+        qualification: tutor.qualification,
+        subjects: tutor.subjects || "Not specified",
+        experience: tutor.experience,
+        mode: tutor.teaching_mode,
+        location: tutor.location || "Not provided",
+        fee: "BDT " + tutor.monthly_fee + " / month",
+        bio: "View tutor details and qualifications."
+      };
+    });
+
+    renderStats();
+    renderTutors();
+
+  } catch (error) {
+    console.error("Tutor loading error:", error);
+    tutorGrid.innerHTML = "Unable to load tutors.";
   }
-];
+}
+
+async function loadRequests() {
+  try {
+    const response = await fetch("/api/student/requests");
+
+    if (!response.ok) {
+      throw new Error("Failed to load requests");
+    }
+
+    const data = await response.json();
+
+    requests = data.requests || [];
+
+    renderStats();
+    renderTutors();
+    renderRequests();
+
+  } catch (error) {
+    console.error("Request loading error:", error);
+  }
+}
+
 
 // DOM Elements
 const dashboardContent = document.getElementById("dashboardContent");
@@ -154,25 +115,55 @@ function hasActiveRequest(tutorId) {
 }
 
 // Render Student Profile
-function renderProfile() {
-  profileDetails.innerHTML = Object.entries(studentProfile)
-    .map(function (entry) {
-      return (
-        '<div class="profile-item">' +
-        "<span>" + entry[0] + "</span>" +
-        "<strong>" + entry[1] + "</strong>" +
-        "</div>"
-      );
-    })
-    .join("");
+
+async function renderProfile() {
+  try {
+    const response = await fetch("/api/student/profile");
+
+    if (!response.ok) {
+      throw new Error("Could not load student profile.");
+    }
+
+    const student = await response.json();
+
+    const profile = {
+      "Student ID": student.user_id,
+      "Full Name": student.name,
+      "Class / Level": student.class,
+      "Institution": student.institution || "Not provided",
+      "Email": student.email,
+      "Phone": student.phone || "Not provided",
+      "Location": student.location || "Not provided"
+    };
+
+    profileDetails.innerHTML = Object.entries(profile)
+      .map(function (entry) {
+        return (
+          '<div class="profile-item">' +
+          "<span>" + entry[0] + "</span>" +
+          "<strong>" + entry[1] + "</strong>" +
+          "</div>"
+        );
+      })
+      .join("");
+
+  } catch (error) {
+    console.error("Profile error:", error);
+    profileDetails.innerHTML = "Unable to load student profile.";
+  }
 }
 
+
 // Render Dashboard Summary Numbers
+
 function renderStats() {
-  const pending = requests.filter(function (r) {
+  const requestList = Array.isArray(requests) ? requests : [];
+
+  const pending = requestList.filter(function (r) {
     return r.status === "Pending";
   }).length;
-  const accepted = requests.filter(function (r) {
+
+  const accepted = requestList.filter(function (r) {
     return r.status === "Accepted";
   }).length;
 
@@ -180,6 +171,7 @@ function renderStats() {
   pendingRequestsEl.textContent = pending;
   acceptedRequestsEl.textContent = accepted;
 }
+
 
 // Render Available Tutors (filtered by subject search)
 function renderTutors() {
@@ -283,31 +275,58 @@ function closeDetails() {
 }
 
 // Send Request to a Tutor
-function sendRequest(tutorId) {
+
+async function sendRequest(tutorId) {
   const tutor = tutors.find(function (t) {
     return t.id === tutorId;
   });
+
   if (!tutor || hasActiveRequest(tutorId)) return;
 
-  const newId = "REQ-" + nextRequestNum++;
-  const today = new Date().toISOString().slice(0, 10);
   const primarySubject = tutor.subjects.split(",")[0].trim();
 
-  requests.unshift({
-    id: newId,
-    tutorId: tutor.id,
-    tutorName: tutor.name,
-    subject: primarySubject,
-    dateSent: today,
-    status: "Pending"
-  });
+  try {
+    const response = await fetch("/api/student/requests", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        tutor_id: tutor.id,
+        subject: primarySubject
+      })
+    });
 
-  renderStats();
-  renderTutors();
-  renderRequests();
-  closeDetails();
-  showToast("Tuition request sent to " + tutor.name + ".");
+    const data = await response.json();
+
+    if (!response.ok) {
+      alert(data.error || "Could not send request");
+      return;
+    }
+
+    requests.unshift({
+      id: "REQ-" + data.request_id,
+      tutorId: tutor.id,
+      tutorName: tutor.name,
+      subject: primarySubject,
+      dateSent: new Date().toISOString().slice(0, 10),
+      status: "Pending"
+    });
+
+    renderStats();
+    renderTutors();
+    renderRequests();
+    closeDetails();
+
+    showToast("Tuition request sent to " + tutor.name + ".");
+
+  } catch (error) {
+    console.error(error);
+    alert("Could not connect to the server.");
+  }
 }
+
+
 
 // Cancel a Pending Request
 function cancelRequest(requestId) {
@@ -363,5 +382,6 @@ document.getElementById("reopenDemoBtn").addEventListener("click", function () {
 // Initial Page Load
 renderProfile();
 renderStats();
-renderTutors();
-renderRequests();
+loadTutors();
+loadRequests();
+

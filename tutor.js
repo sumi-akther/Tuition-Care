@@ -1,42 +1,5 @@
 // Sample Student Tutor Requests (Frontend Demonstration)
-const studentRequests = [
-  {
-    id: 1,
-    studentName: "Nusrat Jahan",
-    className: "Class 11 (HSC)",
-    subject: "Higher Mathematics",
-    schedule: "3 Days/Week · Uttara Sector 7",
-    fee: "BDT 6,500/month",
-    status: "pending"
-  },
-  {
-    id: 2,
-    studentName: "Mehedi Hasan",
-    className: "O-Level",
-    subject: "Physics",
-    schedule: "4 Days/Week · Online",
-    fee: "BDT 7,000/month",
-    status: "pending"
-  },
-  {
-    id: 3,
-    studentName: "Sadia Afrin",
-    className: "Class 10 (SSC)",
-    subject: "General Mathematics",
-    schedule: "3 Days/Week · Uttara Sector 11",
-    fee: "BDT 5,500/month",
-    status: "pending"
-  },
-  {
-    id: 4,
-    studentName: "Tanvir Ahmed",
-    className: "Class 12 (HSC)",
-    subject: "ICT & Programming",
-    schedule: "2 Days/Week · Online",
-    fee: "BDT 4,500/month",
-    status: "accepted"
-  }
-];
+let studentRequests=[];
 
 let activeFilter = "all";
 
@@ -68,6 +31,36 @@ function createButton(label, className, onClick) {
   button.textContent = label;
   button.addEventListener("click", onClick);
   return button;
+}
+
+async function loadTutorRequests() {
+  try {
+    const response = await fetch("/api/tutor/requests");
+
+    if (!response.ok) {
+      throw new Error("Failed to load tutor requests");
+    }
+
+    const data = await response.json();
+
+    studentRequests = data.requests.map(function (req) {
+      return {
+        id: req.id,
+        studentName: req.student_name,
+        className: "Student ID: " + req.student_id,
+        subject: req.subject,
+        schedule: "Requested on: " + req.date,
+        fee: "Not provided",
+        status: req.status.toLowerCase()
+      };
+    });
+
+    renderRequests();
+
+  } catch (error) {
+    showMessage("Could not load student requests.");
+    console.error(error);
+  }
 }
 
 // Render student requests on the page
@@ -118,11 +111,7 @@ function renderRequests() {
       actions.appendChild(
         createButton("Reject", "btn btn-reject", () => updateStatus(req.id, "rejected"))
       );
-    } else {
-      actions.appendChild(
-        createButton("Reset", "btn btn-outline", () => updateStatus(req.id, "pending"))
-      );
-    }
+    } 
 
     item.appendChild(info);
     item.appendChild(actions);
@@ -133,21 +122,32 @@ function renderRequests() {
 }
 
 // Accept, Reject, or Reset a request
-function updateStatus(id, newStatus) {
-  const request = studentRequests.find((r) => r.id === id);
-  if (!request) return;
 
-  request.status = newStatus;
-  renderRequests();
+async function updateStatus(id, newStatus) {
+  try {
+    const response = await fetch(`/api/tutor/requests/${id}/status`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ status: newStatus })
+    });
 
-  if (newStatus === "accepted") {
-    showMessage(`Accepted request from ${request.studentName}.`);
-  } else if (newStatus === "rejected") {
-    showMessage(`Rejected request from ${request.studentName}.`);
-  } else {
-    showMessage(`Reset request from ${request.studentName} to pending.`);
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Update failed");
+    }
+
+    await loadTutorRequests();
+    showMessage(data.message);
+
+  } catch (error) {
+    showMessage(error.message);
+    console.error(error);
   }
 }
+
 
 // Filter buttons
 document.querySelectorAll(".filter-btn").forEach((btn) => {
@@ -170,4 +170,4 @@ logoutBtn.addEventListener("click", () => {
 });
 
 // Initial render
-renderRequests();
+loadTutorRequests();

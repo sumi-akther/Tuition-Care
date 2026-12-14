@@ -1,10 +1,13 @@
+
 /* ==========================================================================
-   Tuition Care — Simple & Beginner-Friendly JavaScript (script.js)
-   Purpose:
-   1. Toggle mobile navigation menu
-   2. Handle homepage tutor search form & popular subject selection
-   3. Switch between Student and Tutor forms on login.html and register.html
-   4. Validate form inputs before future Python Flask & MySQL submission
+   Tuition Care — JavaScript
+   Features:
+   1. Mobile navigation
+   2. Homepage tutor search
+   3. Student / Tutor role switching
+   4. Password show / hide
+   5. Login form validation
+   6. Registration form validation
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -13,9 +16,11 @@ document.addEventListener('DOMContentLoaded', () => {
   initAuthForms();
 });
 
+
 /* --------------------------------------------------------------------------
    1. Mobile Navigation Toggle
    -------------------------------------------------------------------------- */
+
 function initMobileNavigation() {
   const navToggleBtn = document.getElementById('navToggleBtn');
   const mobileMenu = document.getElementById('mobileMenu');
@@ -35,9 +40,11 @@ function initMobileNavigation() {
   });
 }
 
+
 /* --------------------------------------------------------------------------
    2. Homepage Search & Subject Quick-Select
    -------------------------------------------------------------------------- */
+
 function initHomepageSearch() {
   const searchForm = document.getElementById('tutorSearchForm');
   const subjectSelect = document.getElementById('searchSubject');
@@ -48,41 +55,59 @@ function initHomepageSearch() {
 
   if (!searchForm) return;
 
-  // Clicking a subject name pre-fills the search box
   subjectButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const subjectValue = btn.dataset.subject || 'all';
+
       if (subjectSelect) {
         subjectSelect.value = subjectValue;
       }
+
       const searchSection = document.getElementById('search');
+
       if (searchSection) {
-        searchSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        searchSection.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
       }
+
       if (keywordInput) {
         keywordInput.focus();
       }
     });
   });
 
-  // Display a clear summary when the search form is submitted
-  // (Ready to connect directly to Python Flask GET /search)
   searchForm.addEventListener('submit', (event) => {
     event.preventDefault();
+
     if (!searchMessage) return;
 
-    const subject = subjectSelect ? subjectSelect.options[subjectSelect.selectedIndex].text : 'All Subjects';
-    const mode = modeSelect ? modeSelect.options[modeSelect.selectedIndex].text : 'Online or Home';
-    const keyword = keywordInput && keywordInput.value.trim() ? keywordInput.value.trim() : 'Any location/topic';
+    const subject = subjectSelect
+      ? subjectSelect.options[subjectSelect.selectedIndex].text
+      : 'All Subjects';
+
+    const mode = modeSelect
+      ? modeSelect.options[modeSelect.selectedIndex].text
+      : 'Online or Home';
+
+    const keyword = keywordInput && keywordInput.value.trim()
+      ? keywordInput.value.trim()
+      : 'Any location/topic';
 
     searchMessage.hidden = false;
-    searchMessage.textContent = `Search ready for backend (/search): Subject = "${subject}", Mode = "${mode}", Keyword = "${keyword}".`;
+
+    searchMessage.textContent =
+      `Search ready for backend (/search): Subject = "${subject}", ` +
+      `Mode = "${mode}", Keyword = "${keyword}".`;
   });
 }
 
+
 /* --------------------------------------------------------------------------
-   3. Login & Registration Forms (Student / Tutor Tabs & Validation)
+   3. Login & Registration Forms
    -------------------------------------------------------------------------- */
+
 function initAuthForms() {
   initPasswordToggles();
   initRoleSwitcher();
@@ -90,107 +115,160 @@ function initAuthForms() {
   initRegisterFormValidation();
 }
 
+
+/* --------------------------------------------------------------------------
+   4. Password Show / Hide
+   -------------------------------------------------------------------------- */
+
 function initPasswordToggles() {
   document.querySelectorAll('.password-toggle').forEach((toggleBtn) => {
     toggleBtn.addEventListener('click', () => {
       const input = document.getElementById(toggleBtn.dataset.target);
+
       if (!input) return;
 
       const isHidden = input.type === 'password';
+
       input.type = isHidden ? 'text' : 'password';
+
       toggleBtn.textContent = isHidden ? 'Hide' : 'Show';
-      toggleBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+
+      toggleBtn.setAttribute(
+        'aria-label',
+        isHidden ? 'Hide password' : 'Show password'
+      );
     });
   });
 }
+
+
+/* --------------------------------------------------------------------------
+   5. Student / Tutor Role Switcher
+   -------------------------------------------------------------------------- */
 
 function initRoleSwitcher() {
   const roleTabs = document.querySelectorAll('.role-tab');
   const roleInput = document.getElementById('accountRole');
   const authHeading = document.getElementById('authHeading');
   const authSubtext = document.getElementById('authSubtext');
-  const tutorOnlySection = document.getElementById('tutorOnlyFields');
-  const studentOnlyLevel = document.getElementById('studentLevelField');
 
-  if (roleTabs.length === 0 || !roleInput) return;
+  if (!roleInput || roleTabs.length === 0) return;
 
   function setRole(role) {
-    const isTutor = role === 'tutor';
-    roleInput.value = isTutor ? 'tutor' : 'student';
+
+    // Only Student and Tutor accounts are supported
+    if (role !== 'student' && role !== 'tutor') {
+      role = 'student';
+    }
+
+    roleInput.value = role;
 
     roleTabs.forEach((tab) => {
-      const active = tab.dataset.role === roleInput.value;
+      const active = tab.dataset.role === role;
+
       tab.classList.toggle('is-active', active);
+
       tab.setAttribute('aria-selected', String(active));
     });
 
-    const isRegisterPage = Boolean(document.getElementById('registerForm'));
-    if (authHeading && authSubtext) {
-      if (isRegisterPage) {
-        authHeading.textContent = isTutor ? 'Tutor Registration' : 'Student Registration';
-        authSubtext.textContent = isTutor
-          ? 'Create your tutor account to share your subjects and teaching experience.'
-          : 'Create your student account to find and connect with tutors.';
-      } else {
-        authHeading.textContent = isTutor ? 'Tutor Login' : 'Student Login';
-        authSubtext.textContent = isTutor
-          ? 'Sign in to manage your tuition schedule and student requests.'
-          : 'Sign in to search tutors and manage your study sessions.';
-      }
+    const isTutor = role === 'tutor';
+
+    const isRegisterPage = Boolean(
+      document.getElementById('registerForm')
+    );
+
+    if (authHeading) {
+      authHeading.textContent = isRegisterPage
+        ? (isTutor ? 'Tutor Registration' : 'Student Registration')
+        : (isTutor ? 'Tutor Login' : 'Student Login');
     }
 
-    if (tutorOnlySection) {
-      tutorOnlySection.hidden = !isTutor;
-      tutorOnlySection.querySelectorAll('input, select').forEach((field) => {
-        field.disabled = !isTutor;
-      });
-    }
-
-    if (studentOnlyLevel) {
-      studentOnlyLevel.hidden = isTutor;
-      const levelSelect = studentOnlyLevel.querySelector('select');
-      if (levelSelect) levelSelect.disabled = isTutor;
-    }
-
-    const statusBanner = document.getElementById('formStatusBanner');
-    if (statusBanner) {
-      statusBanner.classList.remove('is-visible', 'is-success', 'is-error');
+    if (authSubtext) {
+      authSubtext.textContent = isRegisterPage
+        ? (isTutor
+            ? 'Create your tutor account to share your subjects and teaching experience.'
+            : 'Create your student account to find and connect with tutors.')
+        : (isTutor
+            ? 'Sign in to manage your tuition schedule and student requests.'
+            : 'Sign in to search tutors and manage your study sessions.');
     }
   }
 
+  // Listen for Student / Tutor tab clicks
   roleTabs.forEach((tab) => {
-    tab.addEventListener('click', () => setRole(tab.dataset.role || 'student'));
+    tab.addEventListener('click', (event) => {
+      event.preventDefault();
+      setRole(tab.dataset.role);
+    });
   });
 
+  // Select role from URL, if available
   const params = new URLSearchParams(window.location.search);
   const urlRole = params.get('role');
+
   setRole(urlRole === 'tutor' ? 'tutor' : 'student');
 }
 
+
+/* --------------------------------------------------------------------------
+   6. Field Error Messages
+   -------------------------------------------------------------------------- */
+
 function setFieldError(input, errorId, message) {
   const errorEl = document.getElementById(errorId);
-  if (input) input.classList.toggle('is-invalid', Boolean(message));
-  if (errorEl) errorEl.textContent = message;
+
+  if (input) {
+    input.classList.toggle('is-invalid', Boolean(message));
+  }
+
+  if (errorEl) {
+    errorEl.textContent = message;
+  }
 }
+
+
+/* --------------------------------------------------------------------------
+   7. Status Banner
+   -------------------------------------------------------------------------- */
 
 function showStatusBanner(type, message) {
   const banner = document.getElementById('formStatusBanner');
   const textEl = document.getElementById('formStatusText');
   const iconEl = document.getElementById('formStatusIcon');
+
   if (!banner || !textEl) return;
 
   banner.classList.remove('is-success', 'is-error');
-  banner.classList.add('is-visible', type === 'success' ? 'is-success' : 'is-error');
-  if (iconEl) iconEl.textContent = type === 'success' ? '✓' : '!';
+
+  banner.classList.add(
+    'is-visible',
+    type === 'success' ? 'is-success' : 'is-error'
+  );
+
+  if (iconEl) {
+    iconEl.textContent = type === 'success' ? '✓' : '!';
+  }
+
   textEl.textContent = message;
 }
+
+
+/* --------------------------------------------------------------------------
+   8. Email Validation
+   -------------------------------------------------------------------------- */
 
 function isValidEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
+
+/* --------------------------------------------------------------------------
+   9. Login Form Validation
+   -------------------------------------------------------------------------- */
+
 function initLoginFormValidation() {
   const loginForm = document.getElementById('loginForm');
+
   if (!loginForm) return;
 
   loginForm.addEventListener('submit', (event) => {
@@ -198,45 +276,66 @@ function initLoginFormValidation() {
 
     const emailInput = document.getElementById('loginEmail');
     const passwordInput = document.getElementById('loginPassword');
-    const roleInput = document.getElementById('accountRole');
+
     let isValid = true;
 
+    if (!emailInput || !passwordInput) return;
+
     const emailVal = emailInput.value.trim();
+
     if (!emailVal || !isValidEmail(emailVal)) {
-      setFieldError(emailInput, 'loginEmailError', 'Please enter a valid email address.');
+      setFieldError(
+        emailInput,
+        'loginEmailError',
+        'Please enter a valid email address.'
+      );
+
       isValid = false;
     } else {
       setFieldError(emailInput, 'loginEmailError', '');
     }
 
     if (!passwordInput.value || passwordInput.value.length < 6) {
-      setFieldError(passwordInput, 'loginPasswordError', 'Password must be at least 6 characters.');
+      setFieldError(
+        passwordInput,
+        'loginPasswordError',
+        'Password must be at least 6 characters.'
+      );
+
       isValid = false;
     } else {
       setFieldError(passwordInput, 'loginPasswordError', '');
     }
 
     if (!isValid) {
-      showStatusBanner('error', 'Please fix the highlighted fields.');
+      showStatusBanner(
+        'error',
+        'Please fix the highlighted fields.'
+      );
+
       return;
     }
 
-    const role = roleInput ? roleInput.value : 'student';
-    showStatusBanner(
-      'success',
-      `Validated ${role} login for ${emailVal}. Ready for Python Flask /login endpoint.`
-    );
+    // Submit the form to Flask
+    loginForm.submit();
   });
 }
 
+
+/* --------------------------------------------------------------------------
+   10. Registration Form Validation
+   -------------------------------------------------------------------------- */
+
 function initRegisterFormValidation() {
   const registerForm = document.getElementById('registerForm');
+
   if (!registerForm) return;
 
   registerForm.addEventListener('submit', (event) => {
     event.preventDefault();
 
     const roleInput = document.getElementById('accountRole');
+
     const isTutor = roleInput && roleInput.value === 'tutor';
 
     const nameInput = document.getElementById('regFullName');
@@ -244,72 +343,138 @@ function initRegisterFormValidation() {
     const phoneInput = document.getElementById('regPhone');
     const passwordInput = document.getElementById('regPassword');
     const confirmInput = document.getElementById('regConfirmPassword');
+
+    if (
+      !nameInput ||
+      !emailInput ||
+      !phoneInput ||
+      !passwordInput ||
+      !confirmInput
+    ) {
+      return;
+    }
+
     let isValid = true;
 
-    if (!nameInput.value.trim() || nameInput.value.trim().length < 2) {
-      setFieldError(nameInput, 'regFullNameError', 'Please enter your full name.');
+    // Full Name
+    if (
+      !nameInput.value.trim() ||
+      nameInput.value.trim().length < 2
+    ) {
+      setFieldError(
+        nameInput,
+        'regFullNameError',
+        'Please enter your full name.'
+      );
+
       isValid = false;
     } else {
       setFieldError(nameInput, 'regFullNameError', '');
     }
 
+    // Email
     const emailVal = emailInput.value.trim();
+
     if (!emailVal || !isValidEmail(emailVal)) {
-      setFieldError(emailInput, 'regEmailError', 'Please enter a valid email address.');
+      setFieldError(
+        emailInput,
+        'regEmailError',
+        'Please enter a valid email address.'
+      );
+
       isValid = false;
     } else {
       setFieldError(emailInput, 'regEmailError', '');
     }
 
-    if (!phoneInput.value.trim() || phoneInput.value.trim().length < 8) {
-      setFieldError(phoneInput, 'regPhoneError', 'Please enter a valid phone number.');
+    // Phone
+    if (
+      !phoneInput.value.trim() ||
+      phoneInput.value.trim().length < 8
+    ) {
+      setFieldError(
+        phoneInput,
+        'regPhoneError',
+        'Please enter a valid phone number.'
+      );
+
       isValid = false;
     } else {
       setFieldError(phoneInput, 'regPhoneError', '');
     }
 
+    // Tutor-only fields
     if (isTutor) {
       const subjectInput = document.getElementById('regSubject');
       const qualInput = document.getElementById('regQualification');
 
       if (subjectInput && !subjectInput.value) {
-        setFieldError(subjectInput, 'regSubjectError', 'Please select your subject.');
+        setFieldError(
+          subjectInput,
+          'regSubjectError',
+          'Please select your subject.'
+        );
+
         isValid = false;
       } else if (subjectInput) {
         setFieldError(subjectInput, 'regSubjectError', '');
       }
 
       if (qualInput && !qualInput.value.trim()) {
-        setFieldError(qualInput, 'regQualificationError', 'Please enter your qualification.');
+        setFieldError(
+          qualInput,
+          'regQualificationError',
+          'Please enter your qualification.'
+        );
+
         isValid = false;
       } else if (qualInput) {
         setFieldError(qualInput, 'regQualificationError', '');
       }
     }
 
-    if (!passwordInput.value || passwordInput.value.length < 6) {
-      setFieldError(passwordInput, 'regPasswordError', 'Password must be at least 6 characters.');
+    // Password
+    if (
+      !passwordInput.value ||
+      passwordInput.value.length < 6
+    ) {
+      setFieldError(
+        passwordInput,
+        'regPasswordError',
+        'Password must be at least 6 characters.'
+      );
+
       isValid = false;
     } else {
       setFieldError(passwordInput, 'regPasswordError', '');
     }
 
-    if (confirmInput.value !== passwordInput.value || !confirmInput.value) {
-      setFieldError(confirmInput, 'regConfirmPasswordError', 'Passwords do not match.');
+    // Confirm Password
+    if (
+      confirmInput.value !== passwordInput.value ||
+      !confirmInput.value
+    ) {
+      setFieldError(
+        confirmInput,
+        'regConfirmPasswordError',
+        'Passwords do not match.'
+      );
+
       isValid = false;
     } else {
       setFieldError(confirmInput, 'regConfirmPasswordError', '');
     }
 
     if (!isValid) {
-      showStatusBanner('error', 'Please fix the highlighted fields.');
+      showStatusBanner(
+        'error',
+        'Please fix the highlighted fields.'
+      );
+
       return;
     }
 
-    const roleLabel = isTutor ? 'tutor' : 'student';
-    showStatusBanner(
-      'success',
-      `Validated ${roleLabel} registration for ${emailVal}. Ready for Python Flask & MySQL.`
-    );
+    // Submit the form to Flask
+    registerForm.submit();
   });
 }
